@@ -1,0 +1,24 @@
+=== 1. DL Queries (Run in Protege DL Query Tab after starting HermiT Reasoner) ===
+
+Query 1: Find all issues automatically assigned to the LMS Team
+Expression: assignedToTeam value LMS_Team
+Expected Result: Login_Error
+
+Query 2: Find all issues automatically assigned to the Network Team
+Expression: assignedToTeam value Network_Team
+Expected Result: Slow_Internet
+
+Query 3: Find all general Issues (tests subclass inference from SoftwareIssue & NetworkIssue)
+Expression: Issue
+Expected Result: Login_Error, Slow_Internet
+
+
+=== 2. SPARQL Queries (Run in Protege SPARQL Query Tab) ===
+
+PREFIX hd: <http://www.semanticweb.org/iu/cf321/smart-helpdesk#>
+
+SELECT ?issue ?service ?team
+WHERE {
+  ?issue hd:affectsService ?service .
+  ?issue hd:assignedToTeam ?team .
+}

@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/iu/cf321/smart-helpdesk#"
+     xml:base="http://www.semanticweb.org/iu/cf321/smart-helpdesk"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk"/>
+
+    <!-- Object Properties -->
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#affectsService">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Issue"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Service"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#assignedToTeam">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Issue"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#SupportTeam"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#affectsService"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#supportedBy"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#supportedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Service"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#SupportTeam"/>
+    </owl:ObjectProperty>
+
+    <!-- Data Properties -->
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#ticketId">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Issue"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#teamEmail">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#SupportTeam"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <!-- Classes -->
+    <owl:Class rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Issue"/>
+    <owl:Class rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#NetworkIssue">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Issue"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#SoftwareIssue">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Issue"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Service"/>
+    <owl:Class rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#SupportTeam"/>
+
+    <!-- Individuals -->
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#LMS_Team">
+        <rdf:type rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#SupportTeam"/>
+        <teamEmail rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lms-support@iu.edu.eg</teamEmail>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Network_Team">
+        <rdf:type rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#SupportTeam"/>
+        <teamEmail rdf:datatype="http://www.w3.org/2001/XMLSchema#string">net-support@iu.edu.eg</teamEmail>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#LMS_Portal">
+        <rdf:type rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Service"/>
+        <supportedBy rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#LMS_Team"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Campus_WiFi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Service"/>
+        <supportedBy rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Network_Team"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Login_Error">
+        <rdf:type rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#SoftwareIssue"/>
+        <affectsService rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#LMS_Portal"/>
+        <ticketId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TCK-101</ticketId>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Slow_Internet">
+        <rdf:type rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#NetworkIssue"/>
+        <affectsService rdf:resource="http://www.semanticweb.org/iu/cf321/smart-helpdesk#Campus_WiFi"/>
+        <ticketId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TCK-102</ticketId>
+    </owl:NamedIndividual>
+</rdf:RDF>
